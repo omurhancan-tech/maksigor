@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKSİGOR SİGORTA - Profesyonel Sigorta Hizmetleri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Loading Animasyonu */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loading-text {
+            position: absolute;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 150px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Genel Sayfa Ayarları */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding-top: 80px; /* Header için boşluk */
+        }
+        
+        /* HEADER - Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            background: white;
+            color: #667eea;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* Ana İçerik Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Bölüm Başlıkları */
+        h2 {
+            color: #2c3e50;
+            font-size: 32px;
+            text-align: center;
+            margin: 50px 0 30px 0;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Sections */
+        section {
+            scroll-margin-top: 100px;
+        }
+        
+        /* Çizgi */
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 60px auto;
+            width: 80%;
+        }
+        
+        /* Hizmetler Kartları */
+        .hizmetler-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .hizmet-kart {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .hizmet-kart:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .hizmet-kart h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin: 20px 0 15px 0;
+        }
+        
+        .hizmet-kart p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .icon {
+            font-size: 48px;
+        }
+        
+        /* Özellikler */
+        .ozellikler-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .ozellik {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .ozellik:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+        
+        .ozellik p {
+            font-size: 16px;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        /* Hesaplama Kutuları */
+        .hesaplama-kutusu {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        
+        .hesaplama-kutusu label {
+            display: block;
+            margin: 20px 0 8px 0;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .hesaplama-kutusu input,
+        .hesaplama-kutusu select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .hesaplama-kutusu input:focus,
+        .hesaplama-kutusu select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+        
+        .hesaplama-kutusu button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .hesaplama-kutusu button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        #sonuc, #trafikSonuc, #daskSonuc {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 10px;
+            font-size: 18px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        #sonuc {
+            background: linear-gradient(135deg, #d5f4e6 0%, #b8e6d5 100%);
+            border-left: 5px solid #27ae60;
+            color: #27ae60;
+        }
+        
+        #trafikSonuc {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 5px solid #ffc107;
+            color: #856404;
+        }
+        
+        #daskSonuc {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #4caf50;
+            color: #2e7d32;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* İletişim */
+        .iletisim-bolumu {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .buton {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            margin: 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .buton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .buton-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+        
+        /* İletişim Formu */
+        .iletisim-formu {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 30px auto;
+        }
+        
+        .iletisim-formu label {
+            display: block;
+            margin: 20px 0 8px 0;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .iletisim-formu input,
+        .iletisim-formu select,
+        .iletisim-formu textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .iletisim-formu input:focus,
+        .iletisim-formu select:focus,
+        .iletisim-formu textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+        
+        .iletisim-formu button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .iletisim-formu button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+        }
+        
+        #formSonuc {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        #formSonuc.basarili {
+            background: linear-gradient(135deg, #d5f4e6 0%, #b8e6d5 100%);
+            border-left: 5px solid #27ae60;
+            color: #27ae60;
+        }
+        
+        /* SSS */
+        .sss-container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+        
+        .sss-item {
+            background: white;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .sss-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+        
+        .sss-soru {
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sss-soru:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        .sss-soru::after {
+            content: '+';
+            font-size: 28px;
+            transition: transform 0.3s ease;
+        }
+        
+        .sss-soru.active::after {
+            transform: rotate(45deg);
+        }
+        
+        .sss-cevap {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            line-height: 1.8;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .sss-cevap.aktif {
+            padding: 25px;
+            max-height: 500px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 20px 20px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            line-height: 2;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: #667eea;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin: 12px 0;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: #667eea;
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Mobil Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: left 0.3s ease;
+                padding: 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                font-size: 24px;
+                padding: 15px 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            .hesaplama-kutusu,
+            .iletisim-formu {
+                padding: 25px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+        .hizmet-kart.secenek {
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.hizmet-kart.secenek:hover {
+    border-color: #667eea;
+    background-color: #f0f4ff;
+}
+.sonuc-kutusu {
+    display: none;
+    animation: slideIn 0.5s ease;
+}
+    </style>
+</head>
+<body>
+    
+    <!-- Loading Animasyonu -->
+    <div id="loading">
+        <div>
+            <div class="loader"></div>
+            <div class="loading-text">MAKSİGOR Yükleniyor...</div>
+        </div>
+    </div>
+    
+    <!-- HEADER / NAVİGASYON -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">
+                <span>🏢</span> MAKSİGOR SİGORTA
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#anasayfa" onclick="closeMenu()">🏠 Anasayfa</a></li>
+                <li><a href="#hizmetler" onclick="closeMenu()">📋 Hizmetler</a></li>
+                <li><a href="#hesaplama" onclick="closeMenu()">🧮 Hesaplama</a></li>
+                <li><a href="#sss" onclick="closeMenu()">❓ SSS</a></li>
+                <li><a href="#iletisim" onclick="closeMenu()">📞 İletişim</a></li>
+            </ul>
+            
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- ANA İÇERİK -->
+    <div class="container">
+        
+        <!-- HERO SECTION -->
+        <section id="anasayfa">
+            <div class="hero">
+                <h1>MAKSİGOR SİGORTA 🏢</h1>
+                <p><strong>Profesyonel kadromuz</strong> ile <em>en iyi hizmeti</em> sizlere sunmanın peşindeyiz.</p>
+            </div>
+        </section>
+        
+        <!-- HİZMETLER -->
+        <section id="hizmetler">
+            <h2>📋 SAĞLADIKLARIMIZ</h2>
+            <div class="hizmetler-grid">
+                <div class="hizmet-kart">
+                    <div class="icon">👔</div>
+                    <h3>Mesleki Sorumluluk</h3>
+                    <p>İşinizde oluşabilecek risklere karşı tam koruma</p>
+                </div>
+                <div class="hizmet-kart">
+                    <div class="icon">🚗</div>
+                    <h3>Kasko</h3>
+                    <p>Aracınız için kapsamlı sigorta çözümleri</p>
+                </div>
+                <div class="hizmet-kart">
+                    <div class="icon">🚦</div>
+                    <h3>Trafik Sigortası</h3>
+                    <p>Zorunlu trafik sigortası en uygun fiyatlarla</p>
+                </div>
+                <div class="hizmet-kart">
+                    <div class="icon">🏭</div>
+                    <h3>İşyeri Sigortası</h3>
+                    <p>İşyerinizi tüm risklere karşı koruyun</p>
+                </div>
+                <div class="hizmet-kart">
+                    <div class="icon">🏠</div>
+                    <h3>DASK</h3>
+                    <p>Zorunlu deprem sigortası hızlı ve kolay</p>
+                </div>
+            </div>
+        </section>
+        
+        <hr>
+        
+        <!-- ÖZELLİKLER -->
+        <section>
+            <h2>❓ Neden MAKSİGOR?</h2>
+            <div class="ozellikler-grid">
+                <div class="ozellik">
+                    <p>✅ <strong>25 yıllık</strong> tecrübe</p>
+                </div>
+                <div class="ozellik">
+                    <p>✅ <strong>7/24</strong> müşteri desteği</p>
+                </div>
+                <div class="ozellik">
+                    <p>✅ <strong>Hızlı</strong> Çözüm</p>
+                </div>
+                <div class="ozellik">
+                    <p>✅ <strong>En uygun</strong> fiyatlar</p>
+                </div>
+            </div>
+        </section>
+        
+        <hr>
+        
+       <section id="hesaplama">
+    <h2>🧮 Sigorta Primini Hesapla</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">Hesaplama yapmak istediğiniz sigorta türünü seçiniz:</p>
+    
+    <div class="hizmetler-grid" style="margin-bottom: 20px;">
+        <div class="hizmet-kart secenek" onclick="gosterHesaplama('kasko')">
+            <div class="icon">🚗</div>
+            <h3>Kasko</h3>
+        </div>
+        <div class="hizmet-kart secenek" onclick="gosterHesaplama('trafik')">
+            <div class="icon">🚦</div>
+            <h3>Trafik</h3>
+        </div>
+        <div class="hizmet-kart secenek" onclick="gosterHesaplama('dask')">
+            <div class="icon">🏠</div>
+            <h3>DASK</h3>
+        </div>
+        <div class="hizmet-kart secenek" onclick="gosterHesaplama('saglik')">
+            <div class="icon">🏥</div>
+            <h3>Sağlık</h3>
+        </div>
+    </div>
+
+    <div id="hesaplamaFormlari">
+        <div id="form-kasko" class="hesaplama-kutusu" style="display:none;">
+            <h3>🚗 Kasko Teklifi</h3>
+            <label>Araç Değeri (TL):</label>
+            <input type="number" id="aracDegeri" placeholder="Örn: 800.000">
+            <label>Sürücü Yaşı:</label>
+            <input type="number" id="yas" placeholder="Örn: 35">
+            <button onclick="hesapla()">💰 Kasko Hesapla</button>
+            <div id="sonuc"></div>
+        </div>
+
+        <div id="form-trafik" class="hesaplama-kutusu" style="display:none;">
+            <h3>🚦 Trafik Sigortası</h3>
+            <label>Motor Hacmi (cc):</label>
+            <input type="number" id="motorHacmi" placeholder="1600">
+            <label>Araç Yaşı:</label>
+            <input type="number" id="aracYasi" placeholder="5">
+            <button onclick="trafikHesapla()">🚗 Trafik Hesapla</button>
+            <div id="trafikSonuc"></div>
+        </div>
+
+        <div id="form-dask" class="hesaplama-kutusu" style="display:none;">
+            <h3>🏠 DASK Hesaplama</h3>
+            <label>Konut m²:</label>
+            <input type="number" id="metrekare" placeholder="100">
+            <label>Yapı Tipi:</label>
+            <select id="yapiTipi">
+                <option value="betonarme">Betonarme</option>
+                <option value="diger">Diğer</option>
+            </select>
+            <button onclick="daskHesapla()">🏠 DASK Hesapla</button>
+            <div id="daskSonuc"></div>
+        </div>
+
+        <div id="form-saglik" class="hesaplama-kutusu" style="display:none;">
+            <h3>🏥 Sağlık Sigortası</h3>
+            <label>Sigorta Türü:</label>
+            <select id="saglikTuru">
+                <option value="TSS">Tamamlayıcı Sağlık (TSS)</option>
+                <option value="OSS">Özel Sağlık (ÖSS)</option>
+            </select>
+            <label>Yaşınız:</label>
+            <input type="number" id="saglikYas" placeholder="Örn: 30">
+            <label>Cinsiyet:</label>
+            <select id="cinsiyet">
+                <option value="kadin">Kadın</option>
+                <option value="erkek">Erkek</option>
+            </select>
+            <button onclick="saglikHesapla()">🏥 Sağlık Hesapla</button>
+            <div id="saglikSonuc" class="sonuc-kutusu"></div>
+        </div>
+    </div>
+</section>
+        
+        <hr>
+        
+        <!-- SSS -->
+        <section id="sss">
+            <h2>❓ Sıkça Sorulan Sorular</h2>
+            <div class="sss-container">
+                
+                <div class="sss-item">
+                    <div class="sss-soru" onclick="toggleSSS(this)">
+                        📄 Kasko ile trafik sigortası arasındaki fark nedir?
+                    </div>
+                    <div class="sss-cevap">
+                        <strong>Trafik Sigortası:</strong> Zorunludur ve karşı tarafa verdiğiniz zararları karşılar. Kendi aracınızın hasarını karşılamaz.<br><br>
+                        <strong>Kasko:</strong> İhtiyaridir ve kendi aracınızın tüm hasarlarını kapsar (çarpma, çalınma, yangın, doğal afetler vb.).
+                    </div>
+                </div>
+                
+                <div class="sss-item">
+                    <div class="sss-soru" onclick="toggleSSS(this)">
+                        🏠 DASK nedir ve neden zorunludur?
+                    </div>
+                    <div class="sss-cevap">
+                        DASK (Zorunlu Deprem Sigortası), deprem ve deprem sonucu oluşan yangın, tsunami ve yer kaymasının neden olduğu maddi zararları karşılar. Tüm konutlar için zorunludur. DASK olmadan su, elektrik ve doğalgaz aboneliği yaptıramazsınız.
+                    </div>
+                </div>
+                
+                <div class="sss-item">
+                    <div class="sss-soru" onclick="toggleSSS(this)">
+                        💰 Sigorta primlerimi nasıl düşürebilirim?
+                    </div>
+                    <div class="sss-cevap">
+                        • <strong>Hasarsızlık indirimi:</strong> Hasar yapmadıkça her yıl indirim kazanırsınız<br>
+                        • <strong>Alarm sistemi:</strong> Araçlara alarm taktırarak indirim<br>
+                        • <strong>Genç sürücü ekstra:</strong> 25 yaş üstü sürücüler daha düşük prim öder<br>
+                        • <strong>Şirket karşılaştırması:</strong> Farklı şirketlerden teklif alın
+                    </div>
+                </div>
+                
+                <div class="sss-item">
+                    <div class="sss-soru" onclick="toggleSSS(this)">
+                        📞 Hasar durumunda ne yapmalıyım?
+                    </div>
+                    <div class="sss-cevap">
+                        1. Kaza yerinde gerekirse polis çağırın ve tutanak tutturun<br>
+                        2. Fotoğraf çekin (hasar, araç plakası, olay yeri)<br>
+                        3. Derhal sigorta şirketinizi arayın (7/24 hasar hattı)<br>
+                        4. Gerekli belgeleri toplayın (tutanak, sağlık raporu vb.)<br>
+                        5. Hasar tespit için randevu alın
+                    </div>
+                </div>
+                
+                <div class="sss-item">
+                    <div class="sss-soru" onclick="toggleSSS(this)">
+                        🚗 Sıfır araç mı ikinci el mi daha pahalı sigortalanır?
+                    </div>
+                    <div class="sss-cevap">
+                        <strong>Sıfır araçlar genellikle daha pahalıdır</strong> çünkü:<br>
+                        • Araç değeri yüksek<br>
+                        • Yedek parça maliyeti fazla<br>
+                        • Tam kasko zorunluluğu var (kredili ise)<br><br>
+                        İkinci el araçlarda değer düştükçe prim de düşer.
+                    </div>
+                </div>
+                
+                <div class="sss-item">
+                    <div class="sss-soru" onclick="toggleSSS(this)">
+                        ⏰ Poliçe yenileme zamanını kaçırırsam ne olur?
+                    </div>
+                    <div class="sss-cevap">
+                        • Poliçeniz sona erer ve <strong>teminat kesilir</strong><br>
+                        • Kaza yaparsanız karşılanmaz<br>
+                        • Trafik sigortası yoksa trafiğe çıkamazsınız (ceza + araç trafikten men)<br>
+                        • Yeni poliçede indirimler sıfırlanabilir<br><br>
+                        <strong>Önerimiz:</strong> Otomatik ödeme talimatı verin veya hatırlatıcı kurun!
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <hr>
+        
+        <!-- İLETİŞİM -->
+        <section id="iletisim">
+            <h2>📞 Bize Ulaşın</h2>
+            <div class="iletisim-bolumu">
+                <a href="tel:05369781338" class="buton">📞 Bizi Arayın</a>
+                <a href="https://wa.me/905369781338" class="buton buton-whatsapp">💬 WhatsApp</a>
+            </div>
+            
+            <h3 style="text-align: center; color: #2c3e50; margin-top: 50px;">✉️ Mesaj Gönderin</h3>
+            <div class="iletisim-formu">
+                <form id="contactForm" onsubmit="return mesajGonder(event)">
+                    <label>Adınız Soyadınız:</label>
+                    <input type="text" id="isim" placeholder="Örn: Ahmet Yılmaz" required>
+                    
+                    <label>Email Adresiniz:</label>
+                    <input type="email" id="email" placeholder="ornek@email.com" required>
+                    
+                    <label>Telefon:</label>
+                    <input type="tel" id="telefon" placeholder="0555 123 45 67" required>
+                    
+                    <label>Konu:</label>
+                    <select id="konu" required>
+                        <option value="">Seçiniz...</option>
+                        <option value="kasko">Kasko Teklifi</option>
+                        <option value="trafik">Trafik Sigortası</option>
+                        <option value="dask">DASK</option>
+                        <option value="isyeri">İşyeri Sigortası</option>
+                        <option value="diger">Diğer</option>
+                    </select>
+                    
+                    <label>Mesajınız:</label>
+                    <textarea id="mesaj" rows="5" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                    
+                    <button type="submit">📨 Gönder</button>
+                </form>
+                
+                <div id="formSonuc"></div>
+            </div>
+        </section>
+        
+    </div>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏢 MAKSİGOR SİGORTA</h3>
+                <p>Profesyonel sigorta danışmanlığı ile 25 yıldır hizmetinizdeyiz. Güvenilir, hızlı ve müşteri odaklı çözümler.</p>
+                <div class="social-icons">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                    <a href="#" title="Twitter">🐦</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>📋 Hızlı Linkler</h3>
+                <ul class="footer-links">
+                    <li><a href="#anasayfa">Anasayfa</a></li>
+                    <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+                    <li><a href="#hesaplama">Hesaplama Araçları</a></li>
+                    <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>📞 İletişim Bilgileri</h3>
+                <p>📍 Bursa, Türkiye</p>
+                <p>📞 Telefon: <a href="tel:05369781338">0536 978 1338</a></p>
+                <p>💬 WhatsApp: <a href="https://wa.me/905369781338">Mesaj Gönder</a></p>
+                <p>📧 Email: info@maksigor.com</p>
+                <p>🕐 Çalışma Saatleri: Pzt-Cmt 09:00-18:00</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>🔐 Yasal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Gizlilik Politikası</a></li>
+                    <li><a href="#">Kullanım Koşulları</a></li>
+                    <li><a href="#">KVKK</a></li>
+                    <li><a href="#">Çerez Politikası</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 MAKSİGOR SİGORTA. Tüm hakları saklıdır.</p>
+            <p>Web Sitesi Tasarımı: <strong>MAKSİGOR Dijital</strong></p>
+        </div>
+    </footer>
+    
+    <!-- JAVASCRIPT -->
+    <script>
+        // Loading Animasyonu
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1500); // 1.5 saniye göster
+        });
+        
+        // Hamburger Menü
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+        
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+        
+        // Scroll'da Header Efekti
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Kasko Hesaplama
+        function hesapla() {
+            var aracDegeri = document.getElementById('aracDegeri').value;
+            var yas = document.getElementById('yas').value;
+            
+            if (aracDegeri == '' || yas == '') {
+                alert('Lütfen tüm alanları doldurun!');
+                return;
+            }
+            
+            var temelPrim = aracDegeri * 0.03;
+            
+            if (yas < 25) {
+                temelPrim = temelPrim * 1.5;
+            } else if (yas > 60) {
+                temelPrim = temelPrim * 1.2;
+            }
+            
+            var sonucDiv = document.getElementById('sonuc');
+            sonucDiv.innerHTML = '<strong>🎉 Tahmini Kasko Priminiz:</strong> ' + temelPrim.toLocaleString('tr-TR') + ' TL/yıl';
+            sonucDiv.style.display = 'block';
+        }
+        // Hangi formun görüneceğini kontrol eder
+function gosterHesaplama(tur) {
+    // Tüm formları gizle
+    const formlar = ['kasko', 'trafik', 'dask', 'saglik'];
+    formlar.forEach(f => {
+        document.getElementById('form-' + f).style.display = 'none';
+    });
+    
+    // Seçilen formu göster ve oraya kaydır
+    const secilenForm = document.getElementById('form-' + tur);
+    secilenForm.style.display = 'block';
+    secilenForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Sağlık Sigortası Hesaplama
+function saglikHesapla() {
+    const tur = document.getElementById('saglikTuru').value;
+    const yas = parseInt(document.getElementById('saglikYas').value);
+    const cinsiyet = document.getElementById('cinsiyet').value;
+    
+    if(!yas) { alert("Lütfen yaş giriniz"); return; }
+
+    let tabanFiyat = (tur === 'TSS') ? 4500 : 12000;
+    let carpan = 1.0;
+
+    // Yaş çarpanları (Sektörel ortalama)
+    if (yas < 18) carpan = 0.9;
+    else if (yas >= 18 && yas < 35) carpan = 1.0;
+    else if (yas >= 35 && yas < 50) carpan = 1.3;
+    else if (yas >= 50 && yas < 65) carpan = 1.8;
+    else carpan = 2.5;
+
+    // Cinsiyet çarpanı (ÖSS'de doğum teminatı riski nedeniyle kadınlarda bir miktar fark edebilir)
+    if (cinsiyet === 'kadin' && yas < 45) carpan *= 1.15;
+
+    let sonuc = Math.round(tabanFiyat * carpan);
+    
+    const sonucDiv = document.getElementById('saglikSonuc');
+    sonucDiv.style.display = 'block';
+    sonucDiv.style.background = '#e3f2fd';
+    sonucDiv.style.padding = '20px';
+    sonucDiv.style.marginTop = '20px';
+    sonucDiv.style.borderRadius = '10px';
+    sonucDiv.style.borderLeft = '5px solid #2196f3';
+
+    sonucDiv.innerHTML = `
+        <strong>🏥 Tahmini ${tur} Priminiz:</strong> ${sonuc.toLocaleString('tr-TR')} TL/yıl <br>
+        <small style="color:#666;">* Net prim; geçmiş hastalıklarınız ve seçilecek hastane ağına göre değişir.</small>
+    `;
+}
+        
+        // Trafik Sigortası Hesaplama (2025 Güncel)
+        function trafikHesapla() {
+            var motorHacmi = document.getElementById('motorHacmi').value;
+            var aracYasi = document.getElementById('aracYasi').value;
+            
+            if (motorHacmi == '' || aracYasi == '') {
+                alert('Lütfen tüm alanları doldurun!');
+                return;
+            }
+            
+            var temelFiyat;
+            if (motorHacmi <= 1000) {
+                temelFiyat = 7500;
+            } else if (motorHacmi <= 1300) {
+                temelFiyat = 8500;
+            } else if (motorHacmi <= 1600) {
+                temelFiyat = 10000;
+            } else if (motorHacmi <= 2000) {
+                temelFiyat = 12000;
+            } else {
+                temelFiyat = 15000;
+            }
+            
+            if (aracYasi <= 3) {
+                temelFiyat = temelFiyat * 1.1;
+            } else if (aracYasi >= 10 && aracYasi <= 15) {
+                temelFiyat = temelFiyat * 0.85;
+            } else if (aracYasi > 15) {
+                temelFiyat = temelFiyat * 0.75;
+            }
+            
+            temelFiyat = temelFiyat * 1.05;
+            temelFiyat = Math.round(temelFiyat);
+            
+            var sonucDiv = document.getElementById('trafikSonuc');
+            sonucDiv.innerHTML = '<strong>🚗 Tahmini Trafik Sigortanız:</strong> ' + temelFiyat.toLocaleString('tr-TR') + ' TL/yıl<br><small style="font-size:14px; color:#666;">*Hasarsızlık indirimi ve şirket farklarına göre değişebilir</small>';
+            sonucDiv.style.display = 'block';
+        }
+        
+        // DASK Hesaplama (2025 Güncel)
+        function daskHesapla() {
+            var metrekare = document.getElementById('metrekare').value;
+            var yapiTipi = document.getElementById('yapiTipi').value;
+            var riskBolgesi = document.getElementById('riskBolgesi').value;
+            var insaatYili = document.getElementById('insaatYili').value;
+            
+            if (metrekare == '' || yapiTipi == '' || riskBolgesi == '' || insaatYili == '') {
+                alert('Lütfen tüm alanları doldurun!');
+                return;
+            }
+            
+            var m2Bedeli;
+            if (yapiTipi == 'betonarme') {
+                m2Bedeli = 7800;
+            } else {
+                m2Bedeli = 5200;
+            }
+            
+            var teminatTutari = metrekare * m2Bedeli;
+            if (teminatTutari > 640000) {
+                teminatTutari = 640000;
+            }
+            
+            var tarifeOranlari = {
+                'betonarme': {
+                    '1': 5.50, '2': 4.40, '3': 3.85, '4': 2.75,
+                    '5': 1.98, '6': 1.43, '7': 0.55
+                },
+                'diger': {
+                    '1': 7.70, '2': 6.60, '3': 5.50, '4': 4.40,
+                    '5': 3.30, '6': 2.20, '7': 1.10
+                }
+            };
+            
+            var oran = tarifeOranlari[yapiTipi][riskBolgesi];
+            var prim = (teminatTutari * oran) / 1000;
+            
+            if (insaatYili < 2000) {
+                prim = prim * 1.25;
+            }
+            
+            var asgariPrimler = [1951, 1737, 1474, 1384, 1038, 740, 505];
+            var asgariPrim = asgariPrimler[riskBolgesi - 1];
+            
+            if (prim < asgariPrim) {
+                prim = asgariPrim;
+            }
+            
+            prim = Math.round(prim);
+            
+            var sonucDiv = document.getElementById('daskSonuc');
+            sonucDiv.innerHTML = 
+                '<strong>🏠 DASK Prim Tahmini:</strong> ' + prim.toLocaleString('tr-TR') + ' TL/yıl<br>' +
+                '<small style="font-size:14px; color:#666;">Teminat Tutarı: ' + teminatTutari.toLocaleString('tr-TR') + ' TL<br>' +
+                'Risk Bölgesi: Grup ' + riskBolgesi + ' | Yapı: ' + (yapiTipi == 'betonarme' ? 'Betonarme' : 'Diğer') + '<br>' +
+                '*Gerçek prim UAVT koduna göre değişebilir</small>';
+            sonucDiv.style.display = 'block';
+        }
+        
+        // SSS Toggle
+        function toggleSSS(element) {
+            element.classList.toggle('active');
+            var cevap = element.nextElementSibling;
+            cevap.classList.toggle('aktif');
+        }
+        
+        // İletişim Formu
+        function mesajGonder(event) {
+            event.preventDefault();
+            
+            var isim = document.getElementById('isim').value;
+            var email = document.getElementById('email').value;
+            var telefon = document.getElementById('telefon').value;
+            var konu = document.getElementById('konu').value;
+            var mesaj = document.getElementById('mesaj').value;
+            
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Lütfen geçerli bir email adresi girin!');
+                return false;
+            }
+            
+            var sonucDiv = document.getElementById('formSonuc');
+            sonucDiv.className = 'basarili';
+            sonucDiv.innerHTML = '✅ Mesajınız başarıyla gönderildi!<br>En kısa sürede size dönüş yapacağız.<br><small>Gönderen: ' + isim + ' (' + email + ')</small>';
+            sonucDiv.style.display = 'block';
+            
+            document.getElementById('contactForm').reset();
+            
+            setTimeout(function() {
+                sonucDiv.style.display = 'none';
+            }, 5000);
+            
+            return false;
+        }
+    </script>
+    
+</body>
+</html>
